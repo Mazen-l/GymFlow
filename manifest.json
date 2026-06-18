@@ -1,0 +1,24 @@
+{
+  "name": "GymFlow - Track. Progress. Dominate.",
+  "short_name": "GymFlow",
+  "description": "Premium AI-powered fitness companion with smart workouts, progress tracking, and an intelligent AI coach.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230a0a0a'/%3E%3Crect x='64' y='102' width='384' height='308' rx='40' fill='%231a1a1a' stroke='%23D4AF37' stroke-width='6'/%3E%3Cpath d='M256 166 L307 244 L220 244 L271 322 L205 268 L256 268 L205 192 Z' fill='%23D4AF37'/%3E%3Ctext x='256' y='370' font-size='72' font-weight='900' text-anchor='middle' fill='%23D4AF37' font-family='Arial, sans-serif'%3EGYM%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230a0a0a'/%3E%3Crect x='24' y='38' width='144' height='116' rx='20' fill='%231a1a1a' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpath d='M96 62 L115 92 L85 92 L104 122 L77 101 L96 101 L77 72 Z' fill='%23D4AF37'/%3E%3Ctext x='96' y='140' font-size='28' font-weight='900' text-anchor='middle' fill='%23D4AF37' font-family='Arial'%3EGYM%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GymFlow - Track. Progress. Dominate.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='48' font-weight='900' text-anchor='middle' fill='%23D4AF37' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4AF37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo-wrapper">
+        <svg class="splash-logo" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="90" fill="url(#goldGlow)" class="splash-glow"/>
+          <rect x="25" y="40" width="150" height="120" rx="20" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="3"/>
+          <path d="M100 65 L120 95 L90 95 L110 125 L80 105 L100 105 L80 75 Z" fill="url(#goldGrad)" stroke="url(#goldGrad)" stroke-width="1"/>
+          <text x="100" y="145" font-size="32" font-weight="900" text-anchor="middle" fill="url(#goldGrad)" font-family="Arial, sans-serif">GYM</text>
+        </svg>
+      </div>
+      <h1 class="splash-title">GymFlow</h1>
+      <p class="splash-subtitle">Track. Progress. Dominate.</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL SVG GRADIENTS -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D4AF37"/>
+        <stop offset="50%" stop-color="#FFD700"/>
+        <stop offset="100%" stop-color="#B8860B"/>
+      </linearGradient>
+      <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.3"/>
+        <stop offset="50%" stop-color="#FFD700" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#B8860B" stop-opacity="0.3"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- LANDING PAGE -->
+  <div id="landingPage" class="page">
+    <div class="landing-header">
+      <div class="landing-logo">
+        <svg viewBox="0 0 200 200" fill="none" width="80" height="80">
+          <circle cx="100" cy="100" r="90" fill="none"/>
+          <rect x="25" y="40" width="150" height="120" rx="20" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M100 65 L120 95 L90 95 L110 125 L80 105 L100 105 L80 75 Z" fill="url(#goldGrad)" stroke="url(#goldGrad)" stroke-width="1"/>
+          <text x="100" y="145" font-size="32" font-weight="900" text-anchor="middle" fill="url(#goldGrad)" font-family="Arial, sans-serif">GYM</text>
+        </svg>
+      </div>
+      <h1 class="landing-title">Welcome to GymFlow</h1>
+      <p class="landing-subtitle">Your premium fitness companion</p>
+    </div>
+    <div class="landing-actions">
+      <button class="btn btn-primary" onclick="GymFlow.navigate('login')">Login</button>
+      <button class="btn btn-secondary" onclick="GymFlow.navigate('register')">Create Account</button>
+    </div>
+    <div class="landing-features">
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F3CB;</div>
+        <h3>Smart Workouts</h3>
+        <p>AI-powered training plans</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F4AA;</div>
+        <h3>Track Progress</h3>
+        <p>Monitor your gains</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F916;</div>
+        <h3>AI Coach</h3>
+        <p>Expert guidance 24/7</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="page">
+    <div class="auth-container">
+      <div class="auth-left">
+        <svg viewBox="0 0 200 200" fill="none" width="60" height="60">
+          <rect x="25" y="40" width="150" height="120" rx="20" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M100 65 L120 95 L90 95 L110 125 L80 105 L100 105 L80 75 Z" fill="url(#goldGrad)"/>
+          <text x="100" y="145" font-size="28" font-weight="900" text-anchor="middle" fill="url(#goldGrad)" font-family="Arial, sans-serif">GYM</text>
+        </svg>
+        <h2>Welcome Back</h2>
+        <p>Login to continue your journey</p>
+      </div>
+      <form id="loginForm" class="auth-form" onsubmit="return GymFlow.login(event)">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" name="username" placeholder="Enter your username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required autocomplete="current-password">
+          <span class="toggle-password" onclick="GymFlow.togglePassword('loginPassword', this)">&#x1F441;</span>
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="GymFlow.navigate('register');return false">Register</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="registerPage" class="page">
+    <div class="auth-container">
+      <div class="auth-left">
+        <svg viewBox="0 0 200 200" fill="none" width="60" height="60">
+          <rect x="25" y="40" width="150" height="120" rx="20" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M100 65 L120 95 L90 95 L110 125 L80 105 L100 105 L80 75 Z" fill="url(#goldGrad)"/>
+          <text x="100" y="145" font-size="28" font-weight="900" text-anchor="middle" fill="url(#goldGrad)" font-family="Arial, sans-serif">GYM</text>
+        </svg>
+        <h2>Join GymFlow</h2>
+        <p>Create your fitness account</p>
+      </div>
+      <form id="registerForm" class="auth-form" onsubmit="return GymFlow.register(event)">
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" name="username" placeholder="Choose a username" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" name="password" placeholder="Create a password" required autocomplete="new-password">
+          <span class="toggle-password" onclick="GymFlow.togglePassword('regPassword', this)">&#x1F441;</span>
+        </div>
+        <div class="form-group">
+          <label for="regConfirm">Confirm Password</label>
+          <input type="password" id="regConfirm" name="confirm" placeholder="Confirm your password" required autocomplete="new-password">
+          <span class="toggle-password" onclick="GymFlow.togglePassword('regConfirm', this)">&#x1F441;</span>
+        </div>
+        <div id="registerError" class="form-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="GymFlow.navigate('login');return false">Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appContainer" class="page">
+    <!-- HEADER -->
+    <header id="appHeader" class="app-header">
+      <div class="header-logo">
+        <svg viewBox="0 0 200 200" fill="none" width="36" height="36">
+          <rect x="25" y="40" width="150" height="120" rx="15" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M100 68 L116 92 L92 92 L108 118 L86 104 L100 104 L84 78 Z" fill="url(#goldGrad)"/>
+          <text x="100" y="145" font-size="24" font-weight="900" text-anchor="middle" fill="url(#goldGrad)" font-family="Arial, sans-serif">GYM</text>
+        </svg>
+        <span class="header-title">GymFlow</span>
+      </div>
+      <span id="headerUsername" class="header-username"></span>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <div id="homePage" class="page app-page">
+      <div class="home-greeting">
+        <h2 id="homeGreeting">Good morning, <span id="homeUsername"></span></h2>
+        <p id="homeQuote">"The only bad workout is the one that didn't happen."</p>
+      </div>
+      <div class="home-stats">
+        <div class="stat-card">
+          <div class="stat-icon">&#x26A1;</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statWorkouts">0</span>
+            <span class="stat-label">Workouts</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">&#x1F525;</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statStreak">0</span>
+            <span class="stat-label">Day Streak</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">&#x1F3C6;</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statAchievements">0</span>
+            <span class="stat-label">Achievements</span>
+          </div>
+        </div>
+      </div>
+      <div class="section-header">
+        <h3>Today's Workout</h3>
+        <button class="btn-sm" onclick="GymFlow.navigate('workouts')">View All</button>
+      </div>
+      <div id="homeWorkoutList" class="workout-list"></div>
+      <div class="section-header">
+        <h3>Quick Coach</h3>
+        <button class="btn-sm" onclick="GymFlow.navigate('coach')">Ask AI</button>
+      </div>
+      <div class="quick-coach-card" onclick="GymFlow.navigate('coach')">
+        <p>Need advice on your workout? Ask GymFlow AI Coach!</p>
+        <span class="coach-cta">Ask Now &#x2192;</span>
+      </div>
+    </div>
+
+    <!-- PAGE: WORKOUTS -->
+    <div id="workoutsPage" class="page app-page">
+      <div class="page-header">
+        <h2>Workouts</h2>
+        <button class="btn-icon" onclick="GymFlow.showAddWorkout()">+</button>
+      </div>
+      <div class="workout-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="push">Push</button>
+        <button class="filter-btn" data-filter="pull">Pull</button>
+        <button class="filter-btn" data-filter="legs">Legs</button>
+        <button class="filter-btn" data-filter="cardio">Cardio</button>
+      </div>
+      <div id="workoutList" class="workout-list"></div>
+    </div>
+
+    <!-- PAGE: PROGRESS -->
+    <div id="progressPage" class="page app-page">
+      <div class="page-header">
+        <h2>Progress</h2>
+      </div>
+      <div class="progress-tabs">
+        <button class="progress-tab active" data-tab="weight">Weight</button>
+        <button class="progress-tab" data-tab="workouts">Workouts</button>
+        <button class="progress-tab" data-tab="achievements">Achievements</button>
+      </div>
+      <div id="progressContent" class="progress-content">
+        <div class="progress-placeholder">
+          <span class="placeholder-icon">&#x1F4C8;</span>
+          <h3>Track Your Journey</h3>
+          <p>Complete workouts to see your progress here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: AI COACH -->
+    <div id="coachPage" class="page app-page">
+      <div class="coach-header">
+        <div class="coach-header-left">
+          <svg viewBox="0 0 200 200" fill="none" width="40" height="40">
+            <rect x="25" y="40" width="150" height="120" rx="15" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="2"/>
+            <path d="M100 68 L116 92 L92 92 L108 118 L86 104 L100 104 L84 78 Z" fill="url(#goldGrad)"/>
+            <text x="100" y="145" font-size="20" font-weight="900" text-anchor="middle" fill="url(#goldGrad)" font-family="Arial" transform="scale(0.9) translate(10,15)">GYM</text>
+          </svg>
+          <div>
+            <h2>AI Coach</h2>
+            <span class="coach-status">Online</span>
+          </div>
+        </div>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-bar">
+        <div class="chat-input-wrapper">
+          <input type="text" id="chatInput" placeholder="اسأل المدرب أي حاجة..." autocomplete="off">
+          <button id="chatSendBtn" class="chat-send-btn" onclick="GymFlow.sendMessage()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: PROFILE -->
+    <div id="profilePage" class="page app-page">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <span id="profileAvatarText">G</span>
+        </div>
+        <h2 id="profileUsername">@username</h2>
+        <span id="profileMemberSince" class="profile-member">Member since ...</span>
+      </div>
+      <div class="profile-stats">
+        <div class="profile-stat-item">
+          <span class="profile-stat-value" id="profileWorkouts">0</span>
+          <span class="profile-stat-label">Workouts</span>
+        </div>
+        <div class="profile-stat-item">
+          <span class="profile-stat-value" id="profileStreak">0</span>
+          <span class="profile-stat-label">Streak</span>
+        </div>
+        <div class="profile-stat-item">
+          <span class="profile-stat-value" id="profileAchievements">0</span>
+          <span class="profile-stat-label">Badges</span>
+        </div>
+      </div>
+      <div class="profile-settings-list">
+        <div class="profile-menu-item" onclick="GymFlow.navigate('settings')">
+          <span class="menu-icon">&#x2699;</span>
+          <span>Settings</span>
+          <span class="menu-arrow">&#x203A;</span>
+        </div>
+        <div class="profile-menu-item" onclick="GymFlow.logout()">
+          <span class="menu-icon">&#x2192;</span>
+          <span>Logout</span>
+          <span class="menu-arrow">&#x203A;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div id="settingsPage" class="page app-page">
+      <div class="page-header">
+        <h2>Settings</h2>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title">Account</h3>
+        <div class="settings-item">
+          <span class="settings-label">Username</span>
+          <span id="settingsUsername" class="settings-value"></span>
+        </div>
+        <div class="settings-item">
+          <span class="settings-label">Password</span>
+          <button class="btn-sm" onclick="GymFlow.showChangePassword()">Change</button>
+        </div>
+        <div class="settings-item" id="deleteAccountRow">
+          <span class="settings-label">Delete Account</span>
+          <button class="btn-sm btn-danger" onclick="GymFlow.showDeleteAccount()">Delete</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title">Language</h3>
+        <div class="settings-item">
+          <span class="settings-label">App Language</span>
+          <div class="lang-toggle">
+            <button class="lang-btn active" data-lang="en" onclick="GymFlow.switchLanguage('en')">English</button>
+            <button class="lang-btn" data-lang="ar" onclick="GymFlow.switchLanguage('ar')">العربية</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title">Theme</h3>
+        <div class="settings-item">
+          <span class="settings-label">App Theme</span>
+          <div class="theme-toggle">
+            <button class="theme-btn active" data-theme="dark">Dark</button>
+            <button class="theme-btn" data-theme="light">Light</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title">Notifications</h3>
+        <div class="settings-item">
+          <span class="settings-label">Workout Reminders</span>
+          <label class="switch">
+            <input type="checkbox" id="notifWorkout" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <span class="settings-label">Motivational Quotes</span>
+          <label class="switch">
+            <input type="checkbox" id="notifQuotes" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="settings-version">
+        <p>GymFlow v2.0.0</p>
+      </div>
+    </div>
+
+    <!-- EXERCISE DETAIL PANEL -->
+    <div id="exercisePanel" class="exercise-panel">
+      <div class="exercise-panel-header">
+        <button class="panel-close-btn" onclick="GymFlow.closeExercisePanel()">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6L18 18"/>
+          </svg>
+        </button>
+        <h3 id="exerciseTitle">Exercise Name</h3>
+      </div>
+      <div class="exercise-panel-body">
+        <div class="exercise-section">
+          <h4>Proper Form</h4>
+          <ul id="exerciseFormList" class="exercise-list"></ul>
+        </div>
+        <div class="exercise-section">
+          <h4>Common Mistakes</h4>
+          <ul id="exerciseMistakesList" class="exercise-list"></ul>
+        </div>
+        <div class="exercise-section">
+          <h4>Tutorial</h4>
+          <div id="exerciseVideoContainer" class="exercise-video-container">
+            <iframe id="exerciseVideo" src="" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav id="bottomNav" class="bottom-nav">
+    <button class="nav-item active" data-page="home" onclick="GymFlow.navigate('home')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-page="workouts" onclick="GymFlow.navigate('workouts')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5L17.5 17.5M6.5 17.5L17.5 6.5"/><circle cx="12" cy="12" r="10"/></svg>
+      <span>Workouts</span>
+    </button>
+    <button class="nav-item" data-page="progress" onclick="GymFlow.navigate('progress')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>Progress</span>
+    </button>
+    <button class="nav-item" data-page="coach" onclick="GymFlow.navigate('coach')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 00-7.07 17.07l-1.41 1.41a1 1 0 00.7 1.71h7.78a10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
+      <span>Coach</span>
+    </button>
+    <button class="nav-item" data-page="profile" onclick="GymFlow.navigate('profile')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- ADD WORKOUT MODAL -->
+  <div id="addWorkoutModal" class="modal" style="display:none">
+    <div class="modal-overlay" onclick="GymFlow.closeAddWorkout()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Workout</h3>
+        <button class="modal-close" onclick="GymFlow.closeAddWorkout()">&times;</button>
+      </div>
+      <form onsubmit="return GymFlow.saveWorkout(event)">
+        <div class="form-group">
+          <label>Exercise Name</label>
+          <input type="text" id="workoutName" placeholder="e.g. Bench Press" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="workoutCategory">
+            <option value="push">Push</option>
+            <option value="pull">Pull</option>
+            <option value="legs">Legs</option>
+            <option value="cardio">Cardio</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Sets</label>
+            <input type="number" id="workoutSets" value="4" min="1" max="20">
+          </div>
+          <div class="form-group">
+            <label>Reps</label>
+            <input type="number" id="workoutReps" value="10" min="1" max="100">
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="workoutWeight" value="0" min="0" step="0.5">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Save Workout</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="changePasswordModal" class="modal" style="display:none">
+    <div class="modal-overlay" onclick="GymFlow.closeChangePassword()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Change Password</h3>
+        <button class="modal-close" onclick="GymFlow.closeChangePassword()">&times;</button>
+      </div>
+      <form onsubmit="return GymFlow.changePassword(event)">
+        <div class="form-group">
+          <label>Current Password</label>
+          <input type="password" id="currentPassword" required>
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" id="newPassword" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <input type="password" id="confirmNewPassword" required>
+        </div>
+        <div id="passwordError" class="form-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE ACCOUNT MODAL -->
+  <div id="deleteAccountModal" class="modal" style="display:none">
+    <div class="modal-overlay" onclick="GymFlow.closeDeleteAccount()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Delete Account</h3>
+        <button class="modal-close" onclick="GymFlow.closeDeleteAccount()">&times;</button>
+      </div>
+      <p style="color:#ccc;margin-bottom:16px">Are you sure you want to delete your account? This action cannot be undone. All your data will be permanently removed.</p>
+      <form onsubmit="return GymFlow.deleteAccount(event)">
+        <div class="form-group">
+          <label>Enter your password to confirm</label>
+          <input type="password" id="deletePassword" required>
+        </div>
+        <div id="deleteError" class="form-error"></div>
+        <button type="submit" class="btn btn-danger btn-full">Delete My Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
